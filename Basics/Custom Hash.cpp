@@ -1,3 +1,5 @@
+// Final one
+
 struct custom_hash {
     static uint64_t splitmix64(uint64_t x) {
         x += 0x9e3779b97f4a7c15;
@@ -19,21 +21,25 @@ struct custom_hash {
     }
 };
 
+unordered_map<pair<int, int>, int, custom_hash> mp;
+mp.max_load_factor(0.7);
+mp.reserve(n);
+
 // this will work for all like pair, long long, int
 // and all operations will now be done at O(1)..(even for the larger value)
 // O(log (min(a, b)))
 
 // Usage
 
-unordered_map<int, int, custom_hash> mp1;
+// unordered_map<int, int, custom_hash> mp1;
 
-unordered_map<ll, int, custom_hash> mp2;
+// unordered_map<ll, int, custom_hash> mp2;
 
-unordered_map<pair<int, int>, int, custom_hash> mp3;
+// unordered_map<pair<int, int>, int, custom_hash> mp3;
 
-unordered_set<int, custom_hash> st1;
+// unordered_set<int, custom_hash> st1;
 
-unordered_set<ll, custom_hash> st2;
+// unordered_set<ll, custom_hash> st2;
 
-unordered_set<pair<int, int>, custom_hash> st3;
+// unordered_set<pair<int, int>, custom_hash> st3;
 
