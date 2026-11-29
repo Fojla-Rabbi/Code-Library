@@ -44,4 +44,5 @@ mp.reserve(n);
 // unordered_set<pair<int, int>, custom_hash> st3;
 
 /// https://codeforces.com/gym/103081/problem/K
+/// https://chatgpt.com/s/t_6b0ba3a2189c8191b7238ee127636080
 
