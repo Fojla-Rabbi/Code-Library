@@ -40,10 +40,10 @@ void solve() {
 
     BIT ft(n);
 
+    vector<int> a(n + 1);
     for(int i = 1; i <= n; i++) {
-        int x;
-        cin >> x;
-        ft.update(i, x);
+        cin >> a[i];
+        ft.update(i, a[i]); // Building BIT
     }
 
     cout << ft.query(1, 5) << '\n';
