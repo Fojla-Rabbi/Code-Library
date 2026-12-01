@@ -79,6 +79,13 @@ i + lowbit =
 =11000
 
 So, they all will contain the initial update index
+
+Usage:
+The first question to ask yourself:
+
+Can I obtain the answer for [l,r] from two prefix answers?(like sum and xor)
+- Yes → BIT may be suitable.
+- No → Standard BIT is generally not suitable.
 */
     
 
