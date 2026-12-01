@@ -66,3 +66,19 @@ int main() {
 
     return 0;
 }
+
+/*
+j = i + (i & -i)
+
+It is always guranteed that
+the new lowest set bit is at least twice the previous one
+say i = 10100, lowbit = 100 = 4;
+i + lowbit = 
+ 10100
++00100
+=11000
+
+So, they all will contain the initial update index
+*/
+    
+
