@@ -59,7 +59,7 @@ void solve() {
     vector<point> hull = convexhull(p);
     
     // When all are collinear
-    // But it's always better practice to use it by default
+    // But it's always a better practice to use it by default
     sort(hull.begin(), hull.end());
     hull.erase(unique(hull.begin(), hull.end()), hull.end());
 
