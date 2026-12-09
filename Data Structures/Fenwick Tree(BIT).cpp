@@ -87,5 +87,7 @@ Can I obtain the answer for [l,r] from two prefix answers?(like sum and xor)
 - Yes → BIT may be suitable.
 - No → Standard BIT is generally not suitable.
 */
+
+// https://chatgpt.com/s/t_6b1958d60db881919c2aec34e55e5941
     
 
