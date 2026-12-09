@@ -57,6 +57,10 @@ void solve() {
     }
 
     vector<point> hull = convexhull(p);
+    
+    // When all are collinear
+    sort(hull.begin(), hull.end());
+    hull.erase(unique(hull.begin(), hull.end()), hull.end());
 
     cout << hull.size() << '\n';
 
