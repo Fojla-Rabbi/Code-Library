@@ -89,5 +89,6 @@ Can I obtain the answer for [l,r] from two prefix answers?(like sum and xor)
 */
 
 // https://chatgpt.com/s/t_6b1958d60db881919c2aec34e55e5941
+// https://chatgpt.com/s/t_6b1959256f1481918bc93277e5031b8e
     
 
