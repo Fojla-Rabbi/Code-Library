@@ -3,7 +3,7 @@ using namespace std;
 #define ll long long
 
 const int N = 1e6 + 5, m = 1e9 + 7;
-int binpow(ll a, ll n, int m) { // O(log n)
+ll binpow(ll a, ll n) { // O(log n)
     a = a % m;   
     ll res = 1 % m;
     while(n > 0) {
@@ -19,8 +19,10 @@ int binpow(ll a, ll n, int m) { // O(log n)
 // m must be Prime and cannot divide a 
 // If any fact is divisible by m, then WA
 // N = 1e6 + 5 is safer as m = 1e9 + 7 (fact % m won't be 0)
-int inverse(int a, int m) {
-    return binpow(a, m - 2, m);
+// Will give the modular inverse(a^-1 % m) of "a modulo m"
+
+ll mod_inverse(int a) {
+    return binpow(a, m - 2);
 }
 
 int fact[N], invfact[N];
@@ -32,7 +34,7 @@ void pre_fact() {
     // for(int i = 0; i < N; i++) { // O(N * log N)
     //     invfact[i] = inverse(fact[i], m);
     // }
-    invfact[N - 1] = inverse(fact[N - 1], m) % m;
+    invfact[N - 1] = mod_inverse(fact[N - 1]) % m;
     for(int i = N - 2; i >= 0; i--) {
         invfact[i] = 1LL * invfact[i + 1] * (i + 1) % m;
     }
