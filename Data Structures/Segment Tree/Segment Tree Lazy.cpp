@@ -40,9 +40,9 @@ void push(int node, int l, int r) {
 void update(int node, int l, int r, int ql, int qr, ll val) {
     push(node, l, r);
 
-    if (qr < l || r < ql) return;
+    if (l > qr || r < ql) return;
 
-    if (ql <= l && r <= qr) {
+    if (l >= ql && r <= qr) {
         lazy[node] += val;
         push(node, l, r);
         return;
@@ -59,9 +59,9 @@ void update(int node, int l, int r, int ql, int qr, ll val) {
 ll query(int node, int l, int r, int ql, int qr) {
     push(node, l, r);
 
-    if (qr < l || r < ql) return 0;
+    if (l > qr || r < ql) return 0;
 
-    if (ql <= l && r <= qr) {
+    if (l >= ql && r <= qr) {
         return tree[node];
     }
 
@@ -102,8 +102,10 @@ int main() {
 
     int t = 1;
     cin >> t;
+    
     while (t--) {
         solve();
     }
+    
     return 0;
 }
