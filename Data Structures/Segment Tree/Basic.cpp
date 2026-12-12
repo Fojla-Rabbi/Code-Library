@@ -4,7 +4,7 @@
 using namespace std;
 #define ll long long
 
-struct SegTree { // 1 based indexing
+struct SegTree { // 1-indexed
     struct Node {
         int gcd = 0;
         int mn = INT_MAX;
