@@ -5,15 +5,17 @@ using namespace std;
 void solve() {
     int n;
     cin >> n;
+
     vector<int> a(n);
-    for(int i = 0; i < n; i++) cin >> a[i];
-    
-    // Coordinate Compression
+    for(int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
     vector<int> com = a;
     sort(com.begin(), com.end());
-    auto it = unique(com.begin(), com.end());
-    com.erase(it, com.end());
-    
+
+    com.erase(uniuqe(com.begin(), com.end()), com.end());
+
     for(int i = 0; i < n; i++) {
         a[i] = lower_bound(com.begin(), com.end(), a[i]) - com.begin() + 1;
     }
