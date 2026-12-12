@@ -2,7 +2,7 @@
 using namespace std;
 #define ll long long
 
-struct SegTree { // 1 based indexing
+struct SegTree { // 1-indexed
     struct Node {
         int mx = 0;
     };
