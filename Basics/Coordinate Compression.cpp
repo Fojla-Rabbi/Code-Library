@@ -14,7 +14,7 @@ void solve() {
     vector<int> com = a;
     sort(com.begin(), com.end());
 
-    com.erase(uniuqe(com.begin(), com.end()), com.end());
+    com.erase(unique(com.begin(), com.end()), com.end());
 
     for(int i = 0; i < n; i++) {
         a[i] = lower_bound(com.begin(), com.end(), a[i]) - com.begin() + 1;
