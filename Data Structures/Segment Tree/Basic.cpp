@@ -73,11 +73,11 @@ struct SegTree { // 1 based indexing
     }
 
     Node query(int node, int l, int r, int ql, int qr) {
-        if(qr < l || r < ql) {
+        if(l > qr || r < ql) {
             return {0, INT_MAX, 0};
         }
 
-        if(ql <= l && r <= qr) {
+        if(l >= ql && r <= qr) {
             return tree[node];
         }
 
