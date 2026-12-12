@@ -15,12 +15,8 @@ struct SegTree {
     vector<Node> tree;
 
     SegTree(const vector<int> &a) {
-        n = a.size();
+        n = a.size() - 1;
         tree.resize(4 * n + 5);
-
-        if(n > 0) {
-            build(1, 0, n - 1, a);
-        }
     }
 
     Node merge(Node left, Node right) {
@@ -50,11 +46,11 @@ struct SegTree {
 
         int mid = (l + r) / 2;
 
-        build(node * 2, l, mid, a);
-        build(node * 2 + 1, mid + 1, r, a);
+        build(2 * node, l, mid, a);
+        build(2 * node + 1, mid + 1, r, a);
 
-        tree[node] = merge(tree[node * 2],
-                           tree[node * 2 + 1]);
+        tree[node] = merge(tree[2 * node],
+                           tree[2 * node + 1]);
     }
 
     void update(int node, int l, int r, int pos, int val) {
@@ -66,14 +62,14 @@ struct SegTree {
         int mid = (l + r) / 2;
 
         if(pos <= mid) {
-            update(node * 2, l, mid, pos, val);
+            update(2 * node, l, mid, pos, val);
         }
         else {
-            update(node * 2 + 1, mid + 1, r, pos, val);
+            update(2 * node + 1, mid + 1, r, pos, val);
         }
 
-        tree[node] = merge(tree[node * 2],
-                           tree[node * 2 + 1]);
+        tree[node] = merge(tree[2 * node],
+                           tree[2 * node + 1]);
     }
 
     Node query(int node, int l, int r, int ql, int qr) {
@@ -87,18 +83,18 @@ struct SegTree {
 
         int mid = (l + r) / 2;
 
-        Node left = query(node * 2, l, mid, ql, qr);
-        Node right = query(node * 2 + 1, mid + 1, r, ql, qr);
+        Node left = query(2 * node, l, mid, ql, qr);
+        Node right = query(2 * node + 1, mid + 1, r, ql, qr);
 
         return merge(left, right);
     }
 
     void update(int pos, int val) {
-        update(1, 0, n - 1, pos, val);
+        update(1, 1, n, pos, val);
     }
 
     Node query(int l, int r) {
-        return query(1, 0, n - 1, l, r);
+        return query(1, 1, n, l, r);
     }
 };
 
@@ -106,8 +102,8 @@ void solve() {
     int n;
     cin >> n;
 
-    vector<int> a(n);
-    for(int i = 0; i < n; i++) {
+    vector<int> a(n + 1);
+    for(int i = 1; i <= n; i++) {
         cin >> a[i];
     }
 
