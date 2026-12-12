@@ -2,7 +2,7 @@
 using namespace std;
 #define ll long long
 
-struct BIT { // 1 indexed
+struct BIT { // 1 based indexing
     int n;
     vector<ll> bit;
 
