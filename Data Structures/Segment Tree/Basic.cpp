@@ -14,8 +14,8 @@ struct SegTree { // 1 based indexing
     int n;
     vector<Node> tree;
 
-    SegTree(const vector<int> &a) {
-        n = a.size() - 1;
+    SegTree(int sz) {
+        n = sz;
         tree.resize(4 * n + 5);
     }
 
@@ -107,7 +107,8 @@ void solve() {
         cin >> a[i];
     }
 
-    SegTree st(a);
+    SegTree st(n);
+    st.build(1, 1, n);
 
     // Update position 2 to value 10
     st.update(2, 10);
