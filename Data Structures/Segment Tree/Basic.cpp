@@ -108,7 +108,7 @@ void solve() {
     }
 
     SegTree st(n);
-    st.build(1, 1, n);
+    st.build(1, 1, n, a);
 
     // Update position 2 to value 10
     st.update(2, 10);
