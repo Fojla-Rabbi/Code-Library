@@ -8,7 +8,9 @@ const int N = 2e5 + 5;
 
 ll a[N], tree[4 * N], lazy[4 * N];
 
-void build(int node, int l, int r) {    
+void build(int node, int l, int r) {
+    lazy[node] = 0;
+
     if (l == r) {
         tree[node] = a[l];
         return;
@@ -16,19 +18,20 @@ void build(int node, int l, int r) {
 
     int mid = (l + r) / 2;
 
-    build(node * 2, l, mid);
-    build(node * 2 + 1, mid + 1, r);
+    build(2 * node, l, mid);
+    build(2 * node + 1, mid + 1, r);
 
-    tree[node] = tree[node * 2] + tree[node * 2 + 1];
+    tree[node] = tree[2 * node] + tree[2 * node + 1];
 }
 
 void push(int node, int l, int r) {
     if (lazy[node] == 0) return;
+
     tree[node] += (r - l + 1) * lazy[node];
-    
-    if(l != r) {
-        lazy[node * 2] += lazy[node];
-        lazy[node * 2 + 1] += lazy[node];
+
+    if (l != r) {
+        lazy[2 * node] += lazy[node];
+        lazy[2 * node + 1] += lazy[node];
     }
 
     lazy[node] = 0;
@@ -38,6 +41,7 @@ void update(int node, int l, int r, int ql, int qr, ll val) {
     push(node, l, r);
 
     if (qr < l || r < ql) return;
+
     if (ql <= l && r <= qr) {
         lazy[node] += val;
         push(node, l, r);
@@ -46,24 +50,25 @@ void update(int node, int l, int r, int ql, int qr, ll val) {
 
     int mid = (l + r) / 2;
 
-    update(node * 2, l, mid, ql, qr, val);
-    update(node * 2 + 1, mid + 1, r, ql, qr, val);
+    update(2 * node, l, mid, ql, qr, val);
+    update(2 * node + 1, mid + 1, r, ql, qr, val);
 
-    tree[node] = tree[node * 2] + tree[node * 2 + 1];
+    tree[node] = tree[2 * node] + tree[2 * node + 1];
 }
 
 ll query(int node, int l, int r, int ql, int qr) {
     push(node, l, r);
 
     if (qr < l || r < ql) return 0;
+
     if (ql <= l && r <= qr) {
         return tree[node];
     }
 
     int mid = (l + r) / 2;
 
-    return query(node * 2, l, mid, ql, qr)
-         + query(node * 2 + 1, mid + 1, r, ql, qr);
+    return query(2 * node, l, mid, ql, qr)
+         + query(2 * node + 1, mid + 1, r, ql, qr);
 }
 
 void solve() {
