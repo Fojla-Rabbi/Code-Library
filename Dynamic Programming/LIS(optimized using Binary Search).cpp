@@ -1,19 +1,17 @@
 // Only for onsite
 
-int LIS(vector<int>& a) { // O(n log n)
-    vector<int> dp;
+int lis(vector<int> const& a) { // O(n log n)
+    vector<int> tail;
+    for (int x : a) {
+        // Use upper_bound for longest non-decreasing
+        auto it = lower_bound(tail.begin(), tail.end(), x);
 
-    for(int x : a) {
-        int idx = lower_bound(dp.begin(), dp.end(), x) - dp.begin();
-
-        if(idx == dp.size()) {
-            dp.push_back(x);
+        if (it == tail.end()) {
+            tail.push_back(x);
         }
-        else {
-            dp[idx] = x;
-        }
+        else *it = x;
     }
-
-    return dp.size();
+    
+    return tail.size();
 }
 
