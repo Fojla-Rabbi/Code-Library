@@ -1,3 +1,5 @@
+// More intuitive than binary searched one
+
 #include<bits/stdc++.h>
 using namespace std;
 #define ll long long
