@@ -25,7 +25,7 @@ unordered_map<pair<int, int>, int, custom_hash> mp;
 mp.max_load_factor(0.7);
 mp.reserve(n);
 
-// this will work for all like pair, long long, int
+// this will work for all like pair, long long, int and unordered map, set
 // and all operations will now be done at O(1)..(even for the larger value)
 // O(log (min(a, b)))
 
