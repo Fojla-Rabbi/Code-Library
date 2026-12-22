@@ -55,7 +55,7 @@ int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
 
-    pre_fact();
+    precompute();
     cout << nCr(5, 3);  
     return 0;
 }
