@@ -2,10 +2,10 @@
 using namespace std;
 #define ll long long
 
-const int N = 1e6 + 5, m = 1e9 + 7;
+const ll N = 1e6 + 5, m = 1e9 + 7;
+
 ll binpow(ll a, ll b) {
-    a = a % m;   
-    ll res = 1 % m;
+    ll res = 1;
     while(b > 0) {
         if(b & 1) {
             res = res * a % m;
@@ -13,6 +13,7 @@ ll binpow(ll a, ll b) {
         a = a * a % m;
         b >>= 1;
     }
+
     return res;
 }
 
