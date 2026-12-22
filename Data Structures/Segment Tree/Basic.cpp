@@ -89,6 +89,10 @@ struct SegTree { // 1-indexed
         return merge(left, right);
     }
 
+    void build(const vector<int>& a) {
+        build(1, 1, n, a);
+    }
+
     void update(int pos, int val) {
         update(1, 1, n, pos, val);
     }
