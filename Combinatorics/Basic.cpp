@@ -5,18 +5,20 @@ using namespace std;
 #define ll long long
 
 const int N = 1e6 + 5, m = 1e9 + 7;
-ll binpow(ll a, ll n) { // O(log n)
-    a = a % m;   
-    ll res = 1 % m;
-    while(n > 0) {
-        if(n & 1) {
+
+ll fact[N], invfact[N];
+
+ll binpow(ll a, ll b) {
+    ll res = 1;
+    while(b > 0) {
+        if(b & 1) {
             res = res * a % m;
         }
         a = a * a % m;
-        n >>= 1;
+        b >>= 1;
     }
+
     return res;
-  
 }
 // m must be Prime and cannot divide a 
 // If any fact is divisible by m, then WA
@@ -27,18 +29,16 @@ ll mod_inverse(int a) {
     return binpow(a, m - 2);
 }
 
-int fact[N], invfact[N];
-void pre_fact() {
+void precompute() {
     fact[0] = 1;
     for(int i = 1; i < N; i++) {
-        fact[i] = 1LL * fact[i - 1] * i % m;
+        fact[i] = fact[i - 1] * i % m;
     }
-    // for(int i = 0; i < N; i++) { // O(N * log N)
-    //     invfact[i] = inverse(fact[i], m);
-    // }
-    invfact[N - 1] = mod_inverse(fact[N - 1]) % m;
+
+    invfact[N - 1] = mod_inverse(fact[N - 1]);
+
     for(int i = N - 2; i >= 0; i--) {
-        invfact[i] = 1LL * invfact[i + 1] * (i + 1) % m;
+        invfact[i] = invfact[i + 1] * (i + 1) % m;
     }
 }
 
