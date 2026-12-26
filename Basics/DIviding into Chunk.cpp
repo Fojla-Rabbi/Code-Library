@@ -1,4 +1,4 @@
-// https://codeforces.com/contest/2293/problem/A
+// https://codeforces.com/contest/2300/problem/A
 
 #include<bits/stdc++.h>
 using namespace std;
@@ -8,26 +8,22 @@ void solve() {
     int n;
     cin >> n;
 
-    n++;
-
     string s;
     cin >> s;
 
-    int ans = 0;
-    int cnt = 1;
+    int cntB = count(s.begin(), s.end(), 'B');
 
-    // The easiest way to divide a string into chunks
+    int ans = 0, cnt = 1;
     for(int i = 1; i < n; i++) {
-        if(s[i - 1] == s[i]) cnt++;
-        else {
-            if(cnt >= 2) ans++;
-            cnt = 1;
+        while(i < n && s[i] == s[i - 1] && s[i] == 'R') {
+            cnt++;
+            i++;
         }
+        ans += cnt / 2;
+        cnt = 1;
     }
 
-    if(cnt >= 2) ans++;
-
-    cout << ans << '\n';
+    cout << ans + cntB << '\n';
 }
 
 int main() {
